@@ -104,7 +104,9 @@ What it doesn't do:
 npx --yes github:Radarwardbot/radarward-cli check https://staging.example.com --ci --min-score 80
 ```
 
-On GitHub, [radarward-action](https://github.com/Radarwardbot/radarward-action) does the same and can write the result as a pull request comment.
+With npm 12 or newer, add `--allow-git=root` after `--yes`.
+
+On GitHub, [radarward-action](https://github.com/Radarwardbot/radarward-action) ([GitHub Marketplace](https://github.com/marketplace/actions/radarward-site-check)) does the same and can write the result as a pull request comment.
 
 ## JSON
 
@@ -148,7 +150,7 @@ Requests go from your computer straight to the site you check. Nothing is sent t
 
 The CLI looks once and forgets. [Radarward](https://radarward.com/?utm_source=github&utm_medium=readme&utm_campaign=cli) keeps watching: uptime checks, scheduled scans, history, alerts and AI search visibility. The free plan covers one site. If you only want to look now and then, this tool is enough.
 
-To ask Claude or Cursor about your monitored sites, connect the [MCP server](https://github.com/Radarwardbot/radarward-mcp).
+To ask Claude or Cursor about your monitored sites, connect the [MCP server](https://github.com/Radarwardbot/radarward-mcp). You sign in with your Radarward account, without a key. All the ways to start are in [Get started in 2 minutes](https://radarward.com/api-docs#quickstart).
 
 ## Development
 
@@ -159,6 +161,10 @@ npm test
 ```
 
 There is nothing to install or build. The tests use local servers and need `openssl`. Issues and pull requests are welcome.
+
+## Support and security
+
+Found a bug? Open an issue in this repository. For a vulnerability, follow the [security policy](https://github.com/Radarwardbot/radarward/blob/main/SECURITY.md) instead of opening a public issue. Other ways to reach us are in [Support](https://github.com/Radarwardbot/radarward/blob/main/SUPPORT.md).
 
 ## License
 
