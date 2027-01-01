@@ -1,5 +1,6 @@
 # Radarward CLI
 
+[![npm](https://img.shields.io/npm/v/radarward)](https://www.npmjs.com/package/radarward)
 [![CI](https://github.com/Radarwardbot/radarward-cli/actions/workflows/ci.yml/badge.svg)](https://github.com/Radarwardbot/radarward-cli/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Node.js 18+](https://img.shields.io/badge/node-%3E%3D18-brightgreen.svg)](package.json)
@@ -7,18 +8,10 @@
 Check any website from your terminal: on-page SEO, broken links, SSL, security headers and speed. One command, no signup, no API key, no dependencies.
 
 ```bash
-npx github:Radarwardbot/radarward-cli check example.com
+npx radarward example.com
 ```
 
-On npm 12 or newer, allow packages from Git for this one command:
-
-```bash
-npx --allow-git=root github:Radarwardbot/radarward-cli check example.com
-```
-
-> The package isn't on npm yet. Until this note is gone, use the commands above and not `npx radarward`.
-
-You need Node.js 18 or newer, and Git.
+You need Node.js 18 or newer. To use it often, install it once with `npm i -g radarward`, then run `radarward example.com`.
 
 ## Sample output
 
@@ -101,10 +94,8 @@ What it doesn't do:
 ## In CI
 
 ```bash
-npx --yes github:Radarwardbot/radarward-cli check https://staging.example.com --ci --min-score 80
+npx --yes radarward https://staging.example.com --ci --min-score 80
 ```
-
-With npm 12 or newer, add `--allow-git=root` after `--yes`.
 
 On GitHub, [radarward-action](https://github.com/Radarwardbot/radarward-action) ([GitHub Marketplace](https://github.com/marketplace/actions/radarward-site-check)) does the same and can write the result as a pull request comment.
 
@@ -130,7 +121,7 @@ On GitHub, [radarward-action](https://github.com/Radarwardbot/radarward-action) 
 
 Use `id` and `status` in your code; `title` and `detail` are meant for people and can change. Many checks also have a `data` object, for example the list of broken links with the page each one was found on. If the site could not be checked, `score` is `null` and there is an `error` object.
 
-The same check works from code:
+The same check works from code, after `npm i radarward`:
 
 ```js
 import { buildReport, checkSite } from 'radarward';
