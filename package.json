@@ -1,0 +1,46 @@
+{
+  "name": "radarward",
+  "version": "1.0.0",
+  "description": "Check any website from your terminal: on-page SEO, broken links, SSL, security headers and speed. One command, no signup, no dependencies.",
+  "type": "module",
+  "bin": {
+    "radarward": "bin/radarward.js"
+  },
+  "exports": "./src/index.js",
+  "files": [
+    "bin",
+    "src"
+  ],
+  "scripts": {
+    "test": "node --test test/*.test.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "seo",
+    "technical-seo",
+    "seo-audit",
+    "broken-links",
+    "link-checker",
+    "security-headers",
+    "ssl",
+    "robots-txt",
+    "sitemap",
+    "canonical",
+    "ttfb",
+    "ci",
+    "cli"
+  ],
+  "author": "Radarward <info@radarward.com> (https://radarward.com)",
+  "homepage": "https://radarward.com",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Radarwardbot/radarward-cli.git"
+  },
+  "bugs": "https://github.com/Radarwardbot/radarward-cli/issues",
+  "license": "MIT",
+  "publishConfig": {
+    "access": "public"
+  }
+}
