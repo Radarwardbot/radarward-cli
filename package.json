@@ -1,6 +1,6 @@
 {
   "name": "radarward",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Check any website from your terminal: on-page SEO, broken links, SSL, security headers and speed. One command, no signup, no dependencies.",
   "type": "module",
   "bin": {
