@@ -33,3 +33,23 @@ jobs:
           npm pack --silent
           npm install --no-save --prefix "$RUNNER_TEMP/try" "./$(ls radarward-*.tgz)"
           "$RUNNER_TEMP/try/node_modules/.bin/radarward" --version
+
+  action:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      pull-requests: write
+    steps:
+      - id: check
+        uses: Radarwardbot/radarward-action@v1
+        with:
+          url: https://radarward.com
+          pages: "5"
+          min-score: "50"
+          comment: ${{ github.event_name == 'pull_request' }}
+      - name: The outputs are set
+        env:
+          SCORE: ${{ steps.check.outputs.score }}
+          REPORT: ${{ steps.check.outputs.report }}
+        run: test -n "$SCORE" && test -s "$REPORT"
